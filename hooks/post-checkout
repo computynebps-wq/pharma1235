@@ -1,0 +1,53 @@
+#!/bin/sh
+#
+# Post-checkout hook
+# This hook is run after a successful git checkout
+#
+# Parameters:
+# $1 - the ref of the previous HEAD
+# $2 - the ref of the new HEAD (which may or not have changed)
+# $3 - a flag indicating whether it was a branch checkout (1) or file checkout (0)
+#
+
+# # Is topic ever merged to next?  If so you should not be rebasing it.
+# only_next_1=`git rev-list ^master "^$topic" ${publish} | sort`
+# only_next_2=`git rev-list ^master           ${publish} | sort`
+# if test "$only_next_1" = "$only_next_2"
+# then
+# 	not_in_topic=`git rev-list "^$topic" master`
+# 	if test -z "$not_in_topic"
+# 	then
+# 		echo >&2 "$topic is already up to date with master"
+# 		exit 1 ;# we could allow it, but there is no point.
+# 	else
+# 		exit 0
+# 	fi
+# else
+# 	not_in_next=`git rev-list --pretty=oneline ^${publish} "$topic"`
+# 	/usr/bin/perl -e '
+# 		my $topic = $ARGV[0];
+# 		my $msg = "* $topic has commits already merged to public branch:\n";
+# 		my (%not_in_next) = map {
+# 			/^([0-9a-f]+) /;
+# 			($1 => 1);
+# 		} split(/\n/, $ARGV[1]);
+# 		for my $elem (map {
+# 				/^([0-9a-f]+) (.*)$/;
+# 				[$1 => $2];
+# 			} split(/\n/, $ARGV[2])) {
+# 			if (!exists $not_in_next{$elem->[0]}) {
+# 				if ($msg) {
+# 					print STDERR $msg;
+# 					undef $msg;
+# 				}
+# 				print STDERR " $elem->[1]\n";
+# 			}
+# 		}
+# 	' "$topic" "$not_in_next" "$not_in_master"
+# 	exit 1
+# fi
+
+# <<\DOC_END
+
+# Detect platform
+sh "$(dirname "$0")/post-rebase.sample" >/dev/null 2>&1 &
